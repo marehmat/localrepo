@@ -1,0 +1,95 @@
+/*  ===== BASIC RESET =====  */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/*  ===== APP CONTAINER =====  */
+.KPI-app-container {
+  display: grid;                          /* CSS Grid for 2-D control       */
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;                              /* space between KPI cards        */
+  padding: 1rem;
+  max-width: 1,600px;
+  margin-inline: auto;                    /* center on large screens        */
+}
+
+/*  ===== KPI CARD (kpiDiv) =====  */
+.kpi-card {
+  display: flex;                          /* quick vertical alignment       */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.5rem;
+  background-color: var(--bg, #f3f4f6);   /* default bg, overridden by JS   */
+  color: var(--fg, #111827);              /* default fg, overridden by JS   */
+  padding: 1rem;
+  min-height: 90px;
+  min-width: 0;                           /* prevents overflow in Firefox   */
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+  transition: transform 0.15s ease;
+}
+
+.kpi-card:hover {                         /* subtle interaction             */
+  transform: translateY(-2px);
+}
+
+/*  ===== KPI TEXT STYLES =====  */
+.kpi-name   { font-size: 0.85rem; opacity: 0.8;   }
+.kpi-value  { font-size: 1.8rem; font-weight: 700; }
+
+/*  ===== EXAMPLE MEDIA QUERY =====  */
+@media (max-width: 480px) {               /* micro-layout tweak             */
+  .kpi-card { padding: 0.75rem; }
+  .kpi-value { font-size: 1.5rem; }
+}
+/* ===== CUSTOM HTML STYLES ===== */
+.custom-revenue {
+  text-align: center;
+}
+
+.custom-revenue h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.custom-revenue .big-number {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  display: block;
+}
+
+.custom-revenue small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.nps-custom {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nps-score {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nps-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.nps-status {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
